@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:172.30.32.1}:${DB_PORT:5432}/${DB_NAME:lulumarket}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:a666888}
+  data:
+    redis:
+      host: ${REDIS_HOST:172.30.32.1}
+      port: ${REDIS_PORT:6379}
+
+logging:
+  level:
+    com.lulu.market: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# 部署合约后把地址填进来
+web3:
+  projects:
+    lulumarket:
+      contracts:
+        lulu-coin: "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+        lulu-nft: "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+        marketplace: "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0"
+    erc20:
+      contracts:
+        # 部署 contracts/erc20 后回填，第一次部署默认地址：
+        lulu-coin: "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853"
+    merkle-airdrop:
+      contracts:
+        lulu-coin: "0x9a676e781a523b5d0c0e43731313a708cb607508"
+        airdrop: "0x0b306bf915c4d645ff596e518faf3f9669b97016"

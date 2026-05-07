@@ -1,0 +1,43 @@
+# Foundry（每个合约项目独立一份 lib/out/cache/broadcast）
+contracts/*/lib/
+contracts/*/out/
+contracts/*/cache/
+contracts/*/broadcast/
+
+# Maven
+backend/target/
+backend/.mvn/
+backend/dependency-reduced-pom.xml
+
+# 前端
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+frontend/.swc/
+frontend/coverage/
+*.tsbuildinfo
+
+# 编辑器 / IDE
+.idea/
+.vscode/
+.history/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / 环境变量（.env / .env.local / .env.dev 等都忽略，但保留 *.example 模板）
+.env
+.env.*
+.envrc
+!.env.example
+!.env.local.example
+
+# 日志
+*.log
+backend/logs/

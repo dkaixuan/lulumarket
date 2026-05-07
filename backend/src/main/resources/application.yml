@@ -1,0 +1,93 @@
+spring:
+  application:
+    name: lulumarket-backend
+  profiles:
+    active: dev
+  jpa:
+    hibernate:
+      ddl-auto: validate    # 由 Flyway 管理 schema
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc.time_zone: UTC
+        format_sql: false
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  metrics:
+    tags:
+      app: lulumarket-backend
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+# JWT
+jwt:
+  secret: ${JWT_SECRET:default-dev-secret-change-in-prod-please-make-it-long-enough-32-chars}
+  ttl-seconds: ${JWT_TTL_SECONDS:900}            # access token: 15 min
+  refresh-ttl-seconds: ${JWT_REFRESH_TTL_SECONDS:604800}  # refresh token: 7 days
+
+# SIWE (EIP-4361)
+siwe:
+  domain: ${SIWE_DOMAIN:localhost:3000}
+  uri: ${SIWE_URI:http://localhost:3000}
+  expiration-minutes: 10
+
+# Web3 链级共享配置
+web3:
+  chain-id: 31337
+  rpc-urls:
+    - http://127.0.0.1:8545
+  ws-url: ws://127.0.0.1:8545
+
+  # 项目级配置：每个 demo/项目独立一段
+  projects:
+    lulumarket:
+      contracts:
+        lulu-coin: "0x0000000000000000000000000000000000000000"
+        lulu-nft: "0x0000000000000000000000000000000000000000"
+        marketplace: "0x0000000000000000000000000000000000000000"
+      indexer:
+        enabled: true
+        safe-depth: 2
+        batch-size: 200
+        scan-interval-ms: 3000
+
+    erc20:
+      contracts:
+        lulu-coin: "0x0000000000000000000000000000000000000000"
+      indexer:
+        enabled: true
+        safe-depth: 2
+        batch-size: 200
+        scan-interval-ms: 3000
+
+    merkle-airdrop:
+      contracts:
+        airdrop: "0x0b306bf915c4d645ff596e518faf3f9669b97016"
+        lulu-coin: "0x9a676e781a523b5d0c0e43731313a708cb607508"
+      indexer:
+        enabled: true
+        safe-depth: 2
+        batch-size: 200
+        scan-interval-ms: 3000
+      # 静态 allowlist，启动时构建 Merkle 树
+      # anvil 账户 #1 / #2 / #3，金额单位是 wei (10^18 = 1 LLC)
+      allowlist:
+        - address: "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+          amount: "5000000000000000000"        # 5 LLC
+        - address: "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"
+          amount: "100000000000000000000"      # 100 LLC
+        - address: "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+          amount: "5000000000000000000"        # 5 LLC
